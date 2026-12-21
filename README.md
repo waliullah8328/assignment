@@ -20,6 +20,19 @@ The app uses the public DummyJSON API and needs an internet connection to load p
 - Loading, empty, API/network error, and retry states.
 - Persisted light/dark theme toggle and a shared floating toast style.
 
+## Screenshots
+
+Captured from the Android emulator. The gallery covers the product list in both themes, product details, cart, checkout, and order confirmation.
+
+| Screen | Preview |
+| --- | --- |
+| Products · Light | ![Products in light theme](screenshots/01-products-light.png) |
+| Products · Dark | ![Products in dark theme](screenshots/02-products-dark.png) |
+| Product details | ![Product details](screenshots/03-product-details.png) |
+| Cart | ![Shopping cart](screenshots/04-cart.png) |
+| Checkout | ![Checkout](screenshots/05-checkout.png) |
+| Order placed | ![Order placed](screenshots/06-order-placed.png) |
+
 ## Architecture
 
 The app is grouped by feature. Each data layer handles API or local storage details, domain contains entities/repository contracts/use cases, and presentation contains screens and Cubits.
@@ -45,7 +58,3 @@ lib/
 
 Cubit is used for product browsing and cart state. Product events such as search, category selection, refresh, and pagination map directly to explicit Cubit methods; the cart Cubit owns quantity and total calculations while the repository persists updates.
 
-## Remaining assignment items
-
-- Add 3–5 device screenshots or a short recording after running the app on a device/emulator.
-- Public GitHub submission and email delivery are external submission steps.
