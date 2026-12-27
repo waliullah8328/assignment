@@ -209,6 +209,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                         ? Theme.of(context).colorScheme.primary
                         : Theme.of(context).colorScheme.error,
                   ),
+                  if (product.stock < 10)
+                    _lowStockPill(context),
                 ],
               ),
               const SizedBox(height: 20),
@@ -312,6 +314,22 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
       ],
     );
   }
+
+  Widget _lowStockPill(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+    decoration: BoxDecoration(
+      color: Theme.of(context).colorScheme.error,
+      borderRadius: BorderRadius.circular(30),
+    ),
+    child: Text(
+      'Low stock',
+      style: TextStyle(
+        color: Theme.of(context).colorScheme.onError,
+        fontSize: 12,
+        fontWeight: FontWeight.w700,
+      ),
+    ),
+  );
 
   Widget _infoPill(
     BuildContext context, {

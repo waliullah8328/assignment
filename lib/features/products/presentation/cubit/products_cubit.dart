@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../domain/entities/product.dart';
 import '../../domain/repositories/product_repository.dart';
 import 'products_state.dart';
 
@@ -11,6 +12,26 @@ class ProductsCubit extends Cubit<ProductsState> {
   Timer? _debounce;
   int _requestVersion = 0;
   static const _pageSize = 10;
+
+  void setSort(ProductSort sort) {
+    emit(state.copyWith(sort: sort, products: _sorted(state.products, sort)));
+  }
+
+  List<Product> _sorted(List<Product> products, ProductSort sort) {
+    final sorted = [...products];
+    switch (sort) {
+      case ProductSort.priceLowToHigh:
+        sorted.sort((a, b) => a.discountedPrice.compareTo(b.discountedPrice));
+        break;
+      case ProductSort.priceHighToLow:
+        sorted.sort((a, b) => b.discountedPrice.compareTo(a.discountedPrice));
+        break;
+      case ProductSort.ratingHighToLow:
+        sorted.sort((a, b) => b.rating.compareTo(a.rating));
+        break;
+    }
+    return sorted;
+  }
 
   Future<void> loadInitial() async {
     emit(
@@ -31,11 +52,11 @@ class ProductsCubit extends Cubit<ProductsState> {
         repository.getCategories(),
       ]);
       if (isClosed || version != _requestVersion) return;
-      final products = results[0] as List;
+      final products = (results[0] as List).cast<Product>();
       emit(
         state.copyWith(
           status: ProductsStatus.success,
-          products: products.cast(),
+          products: _sorted(products, state.sort),
           categories: results[1] as List<String>,
           hasMore: products.length == _pageSize,
         ),
@@ -83,7 +104,7 @@ class ProductsCubit extends Cubit<ProductsState> {
       if (isClosed || version != _requestVersion) return;
       emit(
         state.copyWith(
-          products: [...state.products, ...more],
+          products: _sorted([...state.products, ...more], state.sort),
           loadingMore: false,
           hasMore: more.length == _pageSize,
         ),

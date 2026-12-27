@@ -61,6 +61,28 @@ class _ShopScreenState extends State<ShopScreen> {
         ],
       ),
       actions: [
+        BlocBuilder<ProductsCubit, ProductsState>(
+          builder: (context, state) => PopupMenuButton<ProductSort>(
+            tooltip: 'Sort products',
+            initialValue: state.sort,
+            onSelected: context.read<ProductsCubit>().setSort,
+            icon: const Icon(Icons.sort),
+            itemBuilder: (context) => const [
+              PopupMenuItem(
+                value: ProductSort.priceLowToHigh,
+                child: Text('Price low → high'),
+              ),
+              PopupMenuItem(
+                value: ProductSort.priceHighToLow,
+                child: Text('Price high → low'),
+              ),
+              PopupMenuItem(
+                value: ProductSort.ratingHighToLow,
+                child: Text('Rating high → low'),
+              ),
+            ],
+          ),
+        ),
         BlocBuilder<ThemeCubit, ThemeMode>(
           builder: (context, mode) => IconButton(
             tooltip: mode == ThemeMode.dark
@@ -327,6 +349,12 @@ class _ProductCard extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (product.stock < 10)
+                  Positioned(
+                    left: 9,
+                    bottom: 9,
+                    child: _lowStockTag(context),
+                  ),
               ],
             ),
           ),
@@ -361,6 +389,22 @@ class _ProductCard extends StatelessWidget {
     ),
   );
 }
+
+Widget _lowStockTag(BuildContext context) => Container(
+  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+  decoration: BoxDecoration(
+    color: Theme.of(context).colorScheme.error,
+    borderRadius: BorderRadius.circular(20),
+  ),
+  child: Text(
+    'Low stock',
+    style: TextStyle(
+      color: Theme.of(context).colorScheme.onError,
+      fontSize: 11,
+      fontWeight: FontWeight.w700,
+    ),
+  ),
+);
 
 class _MessageState extends StatelessWidget {
   const _MessageState({
